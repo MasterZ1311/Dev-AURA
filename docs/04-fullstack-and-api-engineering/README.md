@@ -4,6 +4,10 @@
 
 This track explores high-performance frontend engineering, REST/RPC API design, database query optimization, and secure authentication architecture.
 
+## Visual Overview
+
+![B+ Tree Index Scan vs Sequential Scan](../assets/visuals/04-btree-index-vs-seqscan.gif)
+
 ---
 
 ## Track Curriculum & Progress

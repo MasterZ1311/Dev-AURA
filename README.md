@@ -13,6 +13,8 @@
 [![Quality Gate: Certified](https://img.shields.io/badge/Quality%20Gate-100%25%20Certified-success.svg?style=flat-square)](./docs/REPOSITORY_AUDIT_REPORT.md)
 
 <p align="center">
+  <a href="./docs/reference/README.md">Reference Encyclopedia</a> &bull;
+  <a href="./docs/DEVELOPER_NOTES.md">Developer Study Notes</a> &bull;
   <a href="./docs/BEGINNER_ONBOARDING_FLOW.md">Beginner Roadmap (Start Here)</a> &bull;
   <a href="./docs/REPOSITORY_AUDIT_REPORT.md">Audit Report</a> &bull;
   <a href="#the-philosophy-of-developer-aura">Philosophy</a> &bull;
@@ -39,6 +41,8 @@ It encompasses the entire lifecycle of an engineer's growth:
 
 This handbook is designed for public collaboration. It establishes authoritative standards, practical guides, and architectural case studies from initial workstation configuration to complex distributed systems engineering.
 
+- [**Complete One-Stop Command & Concept Reference Encyclopedia**](./docs/reference/README.md): 19 exhaustive, beginner-friendly reference manuals covering Shell/CLI, Git/GitHub, Design Patterns/TypeScript/Testing, SQL/HTTP/Auth, Docker/Kubernetes/Terraform, OWASP/OTel/PromQL/Profiling, and RFCs/ADRs.
+- [**Developer Study Notes & Quick-Reference Hub**](./docs/DEVELOPER_NOTES.md): Standalone plain-English study notes, mental models, visual diagrams, and daily cheat sheets covering Tracks 01-07, all 8 Principles, and all 19 Case Studies.
 - [**Beginner Onboarding Flow (Start Here)**](./docs/BEGINNER_ONBOARDING_FLOW.md): The step-by-step 11-phase chronological curriculum roadmap for learners starting from scratch.
 - [**The Sovereign Developer Learning Path**](./docs/learning-paths/README.md): Step-by-step masterclass taking you from zero to building sovereign systems across 7 specialized stages.
 - [**Engineering Principles Hub**](./docs/engineering-principles/README.md): 8 core architectural principles (Sovereign Computing, Post-Quantum Cryptography, Invariant State Machines, Client WASM, Multi-Agent Systems, and more).
@@ -82,6 +86,7 @@ Aura/
     ├── 07-dev-aura-and-soft-skills/          # Technical Writing, RFCs, Code Reviews, Career Growth
     ├── engineering-principles/               # 8 Core Architectural Principle Modules
     ├── project-case-studies/                 # Real-World System Architectures & Blueprints
+    ├── reference/                            # 19 One-Stop Command & Concept Reference Manuals
     └── templates/                            # Standard Blueprints for New Contributions
 ```
 

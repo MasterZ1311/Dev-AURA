@@ -1,7 +1,29 @@
 # Pull Request Etiquette & GitHub CLI (`gh`)
 
-> **Difficulty**: Intermediate  
-> **Target Outcome**: Structure pull requests for rapid review and master terminal-driven GitHub workflows.
+> **Difficulty**: Beginner to Intermediate  
+> **Estimated Study Time**: 25 minutes  
+> **Prerequisites**: [Git Workflow & Branching Strategies](./git-workflow-and-branching.md)  
+> **Target Outcome**: Write clear, fast-to-review Pull Requests and manage your entire GitHub workflow from the terminal using `gh`.
+
+---
+
+## Why This Matters (Plain-English Introduction)
+
+A **Pull Request (PR)** is not just a button to merge code—it is a conversation with your teammates. If you open a 1,500-line PR with an empty description and failing tests, reviewers will dread looking at it and it may sit untouched for days.
+
+Great engineers make their PRs **small, well-explained, and pre-verified**. Using the official **GitHub CLI (`gh`)**, you can also create PRs, check CI status, and review teammates' branches without ever leaving your terminal.
+
+---
+
+## Core Vocabulary (Beginner Glossary)
+
+| Term | Plain-English Meaning |
+| :--- | :--- |
+| **Pull Request (PR)** | A proposal on GitHub asking to merge your feature branch into another branch (usually `main`), with space for review and automated checks. |
+| **CI (Continuous Integration)** | Automated bots (like GitHub Actions) that run linters, type checks, and tests on every PR to catch bugs before a human reviews it. |
+| **Draft PR** | An early PR marked "Work in Progress" to get feedback on an approach before it is ready to merge. |
+| **Squash and Merge** | Merging a PR by combining all its commits into one clean commit on `main`. |
+| **`gh` CLI** | GitHub's official command-line tool for creating PRs, checking CI logs, and reviewing code from your terminal. |
 
 ---
 
@@ -79,6 +101,51 @@ gh pr review 104 --approve --body "Verified implementation."
 # Squash and merge PR, then delete remote branch
 gh pr merge 104 --squash --delete-branch
 ```
+
+---
+
+## Common Mistakes & Troubleshooting
+
+| Mistake | Why It Happens | How to Fix It |
+| :--- | :--- | :--- |
+| **Giant 2,000-line PRs** | Working for weeks on one branch without splitting tasks. | Keep PRs focused on one logical change (ideally under 300–400 lines) so reviewers can spot bugs easily. |
+| **Opening a PR with failing tests or linter errors** | Pushing before running local checks. | Always run `npm test` / `pytest` / linter locally before requesting review. |
+| **Empty PR description** | Leaving reviewers to guess *why* the code was changed. | Fill out Summary, Changes Made, and Verification steps (including screenshots for UI changes). |
+
+---
+
+## Study Check & Practice Exercises
+
+### Self-Test Questions
+
+1. **Why is a smaller, focused PR better than one huge PR containing 5 features?**
+   <details>
+   <summary>Reveal Answer</summary>
+   Smaller PRs are faster to review, easier to test, less likely to hide subtle bugs, and much easier to revert if something goes wrong in production.
+   </details>
+
+2. **What does `Closes #42` in a PR description do on GitHub?**
+   <details>
+   <summary>Reveal Answer</summary>
+   It links the PR to Issue #42 and automatically closes Issue #42 when the PR is merged into the default branch.
+   </details>
+
+3. **How can you test a teammate's PR on your own computer using `gh`?**
+   <details>
+   <summary>Reveal Answer</summary>
+   Run <code>gh pr checkout &lt;PR_NUMBER&gt;</code>.
+   </details>
+
+### Hands-On Mini-Exercise (10 Minutes)
+1. Install `gh` (`brew install gh` / `winget install GitHub.cli` / `sudo apt install gh`) and run `gh auth status`.
+2. Run `gh pr list` inside any open-source repo you have cloned to inspect how real contributors title and format their PRs.
+
+---
+
+## References & Next Steps
+
+- [GitHub CLI (`gh`) Manual](https://cli.github.com/manual/)
+- **Next Guide**: [Git Security, SSH Keys & Cryptographic Commit Signing](./git-security-and-gpg.md)
 
 ---
 

@@ -4,6 +4,10 @@
 
 This track focuses on version control workflows, linear commit histories, pull request standards, and repository security.
 
+## Visual Overview
+
+![Git Rebase vs Merge](../assets/visuals/02-git-rebase-vs-merge.gif)
+
 ---
 
 ## Technical Architecture: Trunk-Based Development & Linear Release Flow

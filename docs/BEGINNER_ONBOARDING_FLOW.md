@@ -1,6 +1,8 @@
 # Beginner Onboarding Flow: The Complete Sovereign Engineering Curriculum
 
 > A Chronological, Step-by-Step Learning Roadmap for Students and Self-Taught Developers Transitioning from Basic Syntax to Elite Systems Architecture.
+>
+> **Companion Study Sheet:** Keep the [**Developer Study Notes & Quick-Reference Hub**](./DEVELOPER_NOTES.md) open alongside this roadmap for plain-English summaries, mental models, and daily command cheat sheets.
 
 ---
 

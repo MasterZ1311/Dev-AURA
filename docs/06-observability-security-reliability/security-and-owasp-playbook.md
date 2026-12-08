@@ -1,7 +1,30 @@
 # Application Hardening & OWASP Security Playbook
 
-> **Difficulty**: Intermediate  
-> **Target Outcome**: Harden web applications and APIs against the OWASP Top 10 vulnerabilities.
+> **Difficulty**: Beginner to Intermediate  
+> **Estimated Study Time**: 30 minutes  
+> **Prerequisites**: [Authentication Architecture](../04-fullstack-and-api-engineering/auth-and-session-management.md) and [Database Mastery](../04-fullstack-and-api-engineering/database-mastery-and-indexing.md)  
+> **Target Outcome**: Understand the most common real-world web vulnerabilities (IDOR, SQL Injection, XSS) and apply defense-in-depth protections.
+
+---
+
+## Why This Matters (Plain-English Introduction)
+
+Security is not something you "sprinkle on" the day before launch. Most data breaches happen because of simple, preventable mistakes: forgetting to check whether User A actually owns Document #103, gluing user input directly into a SQL string, or rendering unescaped HTML from a user's profile bio.
+
+The **OWASP Top 10** is the industry-standard checklist of the most dangerous web security risks. By building **defense-in-depth** (multiple layers of protection from the edge firewall down to parameterized SQL queries), a single mistake won't expose your entire database.
+
+---
+
+## Core Vocabulary (Beginner Glossary)
+
+| Term | Plain-English Meaning |
+| :--- | :--- |
+| **OWASP** | Open Worldwide Application Security Project—a non-profit that publishes the definitive Top 10 web security risks list. |
+| **IDOR (Insecure Direct Object Reference)** | A bug where changing an ID in a URL (e.g., `/invoices/102` -> `/invoices/103`) lets a user view someone else's private data. |
+| **SQL Injection (SQLi)** | Tricking a database into running attacker-controlled SQL by concatenating raw user input into a query string. |
+| **XSS (Cross-Site Scripting)** | Injecting malicious `<script>` tags into a webpage so they run inside other users' browsers and steal cookies/data. |
+| **CSP (Content Security Policy)** | An HTTP header telling the browser *which* scripts and domains are allowed to run on your page, blocking injected scripts. |
+| **WAF (Web Application Firewall)** | A shield in front of your server (e.g., Cloudflare) that blocks common attack traffic and DDoS floods automatically. |
 
 ---
 
@@ -63,6 +86,53 @@ app.use(helmet({
   hsts: { maxAge: 31536000, includeSubDomains: true, preload: true },
 }));
 ```
+
+---
+
+## Common Mistakes & Troubleshooting
+
+| Mistake | Why It Happens | How to Fix It |
+| :--- | :--- | :--- |
+| **Checking ownership only on the frontend** | Hiding an "Edit" button in React does not stop someone from calling `DELETE /api/docs/103` with `curl`. | Always enforce `WHERE id = $1 AND user_id = $2` in your backend SQL query. |
+| **String interpolation in SQL (`\`SELECT * FROM users WHERE id = ${id}\``)** | Attackers can pass `1 OR 1=1` to dump the whole table. | Always use parameterized queries (`$1`, `?`) or a query builder/ORM (Prisma, Drizzle). |
+| **Using `dangerouslySetInnerHTML` with user input** | Allows attackers to inject `<script>` tags (XSS) into other users' browsers. | Never render raw user HTML; if rich text is needed, sanitize it with DOMPurify first. |
+
+---
+
+## Study Check & Practice Exercises
+
+### Self-Test Questions
+
+1. **What is an IDOR vulnerability, and how do you prevent it?**
+   <details>
+   <summary>Reveal Answer</summary>
+   IDOR (Insecure Direct Object Reference) happens when a user changes an ID in a URL/request to access another user's record. Prevent it by scoping every database query to the authenticated user's <code>user_id</code> or <code>organization_id</code>.
+   </details>
+
+2. **Why do parameterized SQL queries (`WHERE email = $1`) stop SQL Injection?**
+   <details>
+   <summary>Reveal Answer</summary>
+   The database treats <code>$1</code> strictly as data, never as executable SQL syntax—even if the user types quotes or SQL keywords.
+   </details>
+
+3. **What does the `helmet` middleware add to an Express app?**
+   <details>
+   <summary>Reveal Answer</summary>
+   Hardened HTTP security headers such as Content Security Policy (CSP), HSTS, and X-Content-Type-Options.
+   </details>
+
+### Hands-On Mini-Exercise (10 Minutes)
+Review one API route in a project you have built (or an example repo) and check three things:
+1. Does it validate inputs with a schema (like Zod)?
+2. Does it use parameterized queries?
+3. Does it verify that the logged-in user actually owns the requested resource ID?
+
+---
+
+## References & Next Steps
+
+- [OWASP Top 10 Official Project](https://owasp.org/www-project-top-ten/)
+- **Next Guide**: [Observability: Structured Logging, Metrics & OpenTelemetry](./observability-metrics-tracing.md)
 
 ---
 

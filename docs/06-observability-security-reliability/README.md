@@ -4,6 +4,10 @@
 
 This track focuses on application security, distributed tracing, high-cardinality metrics, structured logging, performance profiling, and blameless incident management.
 
+## Visual Overview
+
+![OpenTelemetry Distributed Trace Waterfall](../assets/visuals/06-observability-otel-trace.gif)
+
 ---
 
 ## Track Curriculum & Progress

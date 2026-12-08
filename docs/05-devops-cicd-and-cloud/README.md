@@ -4,6 +4,10 @@
 
 This track covers containerization, GitHub Actions CI/CD automation, Infrastructure as Code, Kubernetes fundamentals, and zero-downtime deployment strategies.
 
+## Visual Overview
+
+![Zero-Downtime Canary and Blue-Green Deployment](../assets/visuals/05-canary-bluegreen-deploy.gif)
+
 ---
 
 ## Track Curriculum & Progress

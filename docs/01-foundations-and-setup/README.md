@@ -4,6 +4,10 @@
 
 This track guides engineers through building a keyboard-driven, low-latency, and reproducible workstation.
 
+## Visual Overview
+
+![LSP and Terminal PTY Pipeline](../assets/visuals/01-lsp-and-terminal-pipeline.gif)
+
 ---
 
 ## Track Curriculum & Progress

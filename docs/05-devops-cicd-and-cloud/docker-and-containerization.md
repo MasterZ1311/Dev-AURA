@@ -1,7 +1,30 @@
 # Docker & Multi-Stage Production Containerization
 
-> **Difficulty**: Intermediate  
-> **Target Outcome**: Build lightweight, secure, non-root Docker images with optimized layer caching.
+> **Difficulty**: Beginner to Intermediate  
+> **Estimated Study Time**: 30 minutes  
+> **Prerequisites**: [Operating System & Toolchain Setup](../01-foundations-and-setup/os-and-toolchain-setup.md)  
+> **Target Outcome**: Understand what a container is, why "multi-stage builds" shrink images by 80%+, and how to run apps safely as a non-root user.
+
+---
+
+## Why This Matters (Plain-English Introduction)
+
+If you send your code to a friend or deploy it to a cloud server, it might fail because their machine has a different OS, a missing system library, or Node 18 instead of Node 22.
+
+**Docker** packages your code *together* with its exact operating system libraries and runtime into a single portable box called a **container**. A **multi-stage `Dockerfile`** takes this one step further: it uses a big box with compilers to build your app, then copies *only* the finished app into a tiny, locked-down production box.
+
+---
+
+## Core Vocabulary (Beginner Glossary)
+
+| Term | Plain-English Meaning |
+| :--- | :--- |
+| **Docker Image** | A read-only blueprint/template containing your app, runtime, and dependencies (like a frozen snapshot). |
+| **Container** | A live, running instance created from a Docker image. |
+| **`Dockerfile`** | A step-by-step recipe file that tells Docker how to build an image (`FROM`, `COPY`, `RUN`, `CMD`). |
+| **Layer Caching** | Docker saves each step in a `Dockerfile` as a cache layer. Putting `COPY package.json` before `COPY . .` avoids reinstalling `node_modules` on every code edit! |
+| **Multi-Stage Build** | Using multiple `FROM ... AS ...` blocks so build tools (like TypeScript compilers) stay out of the final production image. |
+| **Non-Root User (`USER nodejs`)** | Running your app with limited permissions instead of `root` (admin), so an attacker cannot take over the whole container if your app has a bug. |
 
 ---
 
@@ -76,6 +99,51 @@ CMD ["node", "dist/main.js"]
 2. Include a `.dockerignore` file containing `.git`, `node_modules`, `.env`, and test artifacts.
 3. Run container processes under dedicated non-root users.
 4. Scan container images for CVE vulnerabilities using `trivy image <image_name>`.
+
+---
+
+## Common Mistakes & Troubleshooting
+
+| Mistake | Why It Happens | How to Fix It |
+| :--- | :--- | :--- |
+| **Running `COPY . .` before `RUN npm ci`** | Every single line edit in your code invalidates the `npm ci` cache and forces a full re-download. | Copy `package.json` and `package-lock.json` *first*, run `npm ci`, and then `COPY . .`. |
+| **Missing `.dockerignore` file** | `COPY . .` copies your local `node_modules/` and `.git/` folder (hundreds of MBs) into the image. | Create a `.dockerignore` containing `node_modules`, `.git`, `.env`, and `dist`. |
+| **Running containers as `root`** | Docker defaults to `root` if no `USER` instruction is specified. | Create a non-root user (`adduser`) and switch with `USER nodejs` before `CMD`. |
+
+---
+
+## Study Check & Practice Exercises
+
+### Self-Test Questions
+
+1. **Why do we use a multi-stage `Dockerfile` instead of a single-stage `Dockerfile`?**
+   <details>
+   <summary>Reveal Answer</summary>
+   Multi-stage builds keep build tools, compilers, and <code>devDependencies</code> out of the final production image—making the image much smaller, faster to deploy, and more secure.
+   </details>
+
+2. **Why should `COPY package*.json ./` and `RUN npm ci` come BEFORE `COPY . .`?**
+   <details>
+   <summary>Reveal Answer</summary>
+   Docker caches layers top-to-bottom. Putting dependency installation before source code means changing a TypeScript file won't force Docker to reinstall all npm packages.
+   </details>
+
+3. **Why is a `.dockerignore` file important?**
+   <details>
+   <summary>Reveal Answer</summary>
+   It prevents massive local folders like <code>node_modules</code> and sensitive files like <code>.env</code> from being sent into the Docker build context.
+   </details>
+
+### Hands-On Mini-Exercise (15 Minutes)
+1. Write a minimal `.dockerignore` file (`node_modules`, `.git`, `.env`).
+2. Run `docker build -t my-app:local .` on a sample project and compare `docker images` size with and without a multi-stage build.
+
+---
+
+## References & Next Steps
+
+- [Docker Official Docs: Multi-Stage Builds](https://docs.docker.com/build/building/multi-stage/)
+- **Next Guide**: [Infrastructure as Code with Terraform and OpenTofu](./infrastructure-as-code.md)
 
 ---
 

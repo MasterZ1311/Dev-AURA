@@ -4,6 +4,10 @@
 
 This track focuses on the human dimension of software engineering: technical documentation, architecture proposals, constructive review craftsmanship, open-source citizenship, and high-agency engineering mindset.
 
+## Visual Overview
+
+![RFC, Pull Request, and Constructive Code Review Flow](../assets/visuals/07-rfc-and-code-review-flow.gif)
+
 ---
 
 ## Track Curriculum & Progress

@@ -4,6 +4,10 @@
 
 This track focuses on clean code principles, SOLID design, testing pyramids, and strong type safety contracts.
 
+## Visual Overview
+
+![TDD Red-Green-Refactor Cycle and Testing Pyramid](../assets/visuals/03-tdd-red-green-refactor.gif)
+
 ---
 
 ## Track Curriculum & Progress
